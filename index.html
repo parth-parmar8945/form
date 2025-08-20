@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validated Form</title>
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to right, black,skyblue);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+    .form-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      max-width: 500px;
+      width: 100%;
+    }
+    .form-control:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0,123,255,0.5);
+    }
+    .btn-primary {
+      transition: background-color 0.3s ease;
+    }
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+    .error-message {
+      color: red;
+      font-size: 0.9rem;
+      display: none;
+      transition: opacity 0.3s ease;
+    }
+    .success-message {
+      display: none;
+      color: green;
+      font-weight: bold;
+      margin-top: 15px;
+      text-align: center;
+      transition: opacity 0.3s ease;
+    }
+    @media (max-width: 576px) {
+      .form-container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2 class="text-center mb-4">Registration Form</h2>
+    <form id="registrationForm" novalidate>
+      <!-- Full Name -->
+      <div class="mb-3">
+        <label for="fullName" class="form-label">Full Name </label>
+        <input type="text" class="form-control" id="fullName" required>
+        <div class="error-message" id="fullNameError">Please enter a valid name (letters and spaces only).</div>
+      </div>
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="email" class="form-label">Email Address </label>
+        <input type="email" class="form-control" id="email" required>
+        <div class="error-message" id="emailError">Please enter a valid email (e.g., name@domain.com).</div>
+      </div>
+      <!-- Contact Number -->
+      <div class="mb-3">
+        <label for="contact" class="form-label">Contact Number </label>
+        <input type="text" class="form-control" id="contact" required>
+        <div class="error-message" id="contactError">Please enter a valid 10-digit contact number.</div>
+      </div>
+      <!-- Password -->
+      <div class="mb-3">
+        <label for="password" class="form-label">Password </label>
+        <input type="password" class="form-control" id="password" required>
+        <div class="error-message" id="passwordError">
+          Password must be at least 8 characters, include an uppercase letter, a number, and a special character.
+        </div>
+      </div>
+      <!-- Confirm Password -->
+      <div class="mb-3">
+        <label for="confirmPassword" class="form-label">Confirm Password </label>
+        <input type="password" class="form-control" id="confirmPassword" required>
+        <div class="error-message" id="confirmPasswordError">Passwords do not match.</div>
+      </div>
+      <!-- City -->
+      <div class="mb-3">
+        <label for="city" class="form-label">City </label>
+        <input type="text" class="form-control" id="city" required>
+        <div class="error-message" id="cityError">Please enter a valid city (letters only).</div>
+      </div>
+      <!-- Country -->
+      <div class="mb-3">
+        <label for="country" class="form-label">Country </label>
+        <input type="text" class="form-control" id="country" required>
+        <div class="error-message" id="countryError">Please enter a valid country (letters only).</div>
+      </div>
+      <!-- Extra field: Age -->
+      <div class="mb-3">
+        <label for="age" class="form-label">Age </label>
+        <input type="number" class="form-control" id="age" required>
+        <div class="error-message" id="ageError">Please enter a valid age between 18 and 100.</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Submit</button>
+      <div class="success-message" id="successMessage">Form submitted successfully! ✅</div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('registrationForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      // Get field values
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const city = document.getElementById('city').value.trim();
+      const country = document.getElementById('country').value.trim();
+      const age = document.getElementById('age').value.trim();
+
+      // Regex patterns
+    //   const nameRegex = /^[A-Za-z ]+$/;
+    //   const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+    //   const phoneRegex = /^\\d{10}$/;
+    //   const passwordRegex = /^(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*]).{8,}$/;
+    //   const cityCountryRegex = /^[A-Za-z ]+$/;
+
+      // Error flags
+      let valid = true;
+
+      // Validation
+      if (!nameRegex.test(fullName)) {
+        document.getElementById('fullNameError').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('fullNameError').style.display = 'none';
+      }
+
+      if (!emailRegex.test(email)) {
+        document.getElementById('emailError').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('emailError').style.display = 'none';
+      }
+
+      if (!phoneRegex.test(contact)) {
+        document.getElementById('contactError').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('contactError').style.display = 'none';
+      }
+
+      if (!passwordRegex.test(password)) {
+        document.getElementById('passwordError').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('passwordError').style.display = 'none';
+      }
+
+      if (confirmPassword !== password || confirmPassword === '') {
+        document.getElementById('confirmPasswordError').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('confirmPasswordError').style.display = 'none';
+      }
+
+      if (!cityCountryRegex.test(city)) {
+        document.getElementById('cityError').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('cityError').style.display = 'none';
+      }
+
+      if (!cityCountryRegex.test(country)) {
+        document.getElementById('countryError').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('countryError').style.display = 'none';
+      }
+
+      if (!(age >= 18 && age <= 100)) {
+        document.getElementById('ageError').style.display = 'block';
+        valid = false;
+      } else {
+        document.getElementById('ageError').style.display = 'none';
+      }
+
+      // If all valid
+      if (valid) {
+        document.getElementById('successMessage').style.display = 'block';
+        this.reset();
+        setTimeout(() => {
+          document.getElementById('successMessage').style.display = 'none';
+        }, 3000);
+      } else {
+        document.getElementById('successMessage').style.display = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>
